@@ -12,3 +12,5 @@
 - Jersey - https://jersey.java.net/
 - JUnit - http://junit.org/
 - Hibernate - http://hibernate.org/
+- Cygwin - https://cygwin.com/install.html
+- Putty - http://www.putty.org/
