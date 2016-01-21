@@ -6,4 +6,9 @@
 - AWS console - https://472365875253.signin.aws.amazon.com/console
 
 
-
+## Tools
+- Postman - https://www.getpostman.com/ (For testing web service)
+- JMeter - http://jmeter.apache.org/ (For load testing - we could change this if needed)
+- Jersey - https://jersey.java.net/
+- JUnit - http://junit.org/
+- Hibernate - http://hibernate.org/
