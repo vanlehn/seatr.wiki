@@ -20,6 +20,9 @@
 
 **Velocity**:
 
+**Accomplishments**:
+* 
+
 **Strengths**:
 *  
 * 
@@ -40,6 +43,9 @@
 **Hours Completed**:
 
 **Velocity**:
+
+**Accomplishments**:
+* 
 
 **Strengths**:
 *  
