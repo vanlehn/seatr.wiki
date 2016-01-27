@@ -14,3 +14,4 @@
 - Hibernate - http://hibernate.org/
 - Cygwin - https://cygwin.com/install.html
 - Putty - http://www.putty.org/
+- Google Gson - https://github.com/google/gson (For parsing Json)
