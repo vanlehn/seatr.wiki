@@ -1,6 +1,6 @@
 # Overall
 
-** Definition of Done:
+**Definition of Done**:
 * In stories that involve coding, working software has been produced.
 * All software produced by the story has associated unit and functional tests.
 * All changes made in the story have accompanying documentation updates from a developer and integrator point of view.
