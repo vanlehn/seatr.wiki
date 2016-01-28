@@ -11,6 +11,12 @@ JUnit is a standard Java test suite and there is a specific customised library w
 ### JMeter
 Basically we needed a load testing script which would create multiple threads in parallel and test the load on the server by observing latency, average latency and so on. JMeter - a java application (can also run from commandline which makes it usable on the server) gives a simplistic solution which takes input as an XML file having all the details including the URL to hit, ramp up period, number of threads etc. It gives statistics in the form of another XML file, or if we use a GUI it also gives Graphs which compares the latency over number of threads.
 
+### Maven
+
 ### Tomcat
 
 ### Deployment Script
+We looked at Ansible and Puppet and what we realised was that most of these IT/deployment automation tools are pretty heavyweight and they don't suit us really well - an overkill!. So after discussion, we thought we could write a simple deployscript (with a config file) in bash which would pull the latest from git, build the project, create the war, put the war in the deployment folder of tomcat.
+
+### MySQL
+
