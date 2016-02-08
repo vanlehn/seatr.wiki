@@ -21,7 +21,7 @@ Naming convention: u_\<analyzer_id\>
 | prop_1   |      |
 | prop_2   |      |
 
-And similarly for the other analyzers 
+And similarly for the other analyzers - u_a2, u_a3 .... 
 
 Each task is going to be recorded on this table, from the user_id we can find the course_id and hence the analyzer, we join with that particular (t_analyzer) table to find the properties for that task.
 ###task
@@ -39,7 +39,7 @@ Analyzer A1's task properties table. Naming convention - t_\<analyzer_id\>
 | prop_2      |      |
 | prop_3      |      |
 
-And similarly for each analyzer.
+And similarly for other analyzers - t_a1, t_a2 ...
 
 
 
