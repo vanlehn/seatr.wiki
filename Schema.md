@@ -13,7 +13,7 @@
 
 ###u_a1
 Analyzer A1: This table is going to store the properties of Users for Analyzer A1
-Naming convention: u_<analyzer_id>
+Naming convention: u_\<analyzer_id\>
 
 | Column   | Type |
 | -------- | ---- |
@@ -30,7 +30,7 @@ Each task is going to be recorded on this table, from the user_id we can find th
 | id          |      |
 | user_id     |      |
 
-Analyzer A1's task properties table. Naming convention - t_<analyzer_id>
+Analyzer A1's task properties table. Naming convention - t_\<analyzer_id\>
 ###t_a1
 | Column      | Type |
 | --------    | ---- |
