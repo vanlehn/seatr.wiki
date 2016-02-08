@@ -17,7 +17,7 @@ Naming convention: u_\<analyzer_id\>
 
 | Column   | Description |
 | -------- | ---- |
-| u_id     |      |
+| user_id     | Foreign key to user table |
 | prop_1   |      |
 | prop_2   |      |
 
@@ -34,7 +34,7 @@ Analyzer A1's task properties table. Naming convention - t_\<analyzer_id\>
 ###t_a1
 | Column      | Description |
 | --------    | ---- |
-| task_id     |      |
+| task_id     |   Foreign key to task table   |
 | prop_1      |      |
 | prop_2      |      |
 | prop_3      |      |
