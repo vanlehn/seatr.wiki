@@ -29,7 +29,8 @@ Each task is going to be recorded on this table, from the user_id we can find th
 | --------    | ---- |
 | id          |      |
 | course_id|      |
-Task ids are unique only within a course.  Thus, id=5 in one course denotes a different task than id=5 in a different course.
+Task ids are unique only within a course.  Thus, id=5 in one course denotes a different task than id=5 in a different course.  
+
 Analyzer A1's task properties table. Naming convention - t_\<analyzer_id\>
 ###t_a1
 | Column      | Description |
