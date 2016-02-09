@@ -28,7 +28,7 @@ Each task is going to be recorded on this table, from the user_id we can find th
 | Column      | Description |
 | --------    | ---- |
 | id          |      |
-| user_id     |      |
+| course_id|      |
 
 Analyzer A1's task properties table. Naming convention - t_\<analyzer_id\>
 ###t_a1
