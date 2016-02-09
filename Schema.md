@@ -53,6 +53,7 @@ Each task is going to be recorded on this table, from course_id we can find the 
 | Column      | Description |
 | --------    | ---- |
 | id          |      |
+| external_id |      |
 | course_id|      |
 Task ids are unique only within a course.  Thus, id=5 in one course denotes a different task than id=5 in a different course. 
  
