@@ -43,7 +43,7 @@ Analyzer A1's task properties table. Naming convention - t_\<analyzer_id\>
 | prop_2      |      |
 | prop_3      |      |
 
-And similarly for other analyzers - t_a1, t_a2 ...
+And similarly for other analyzers - t_a1, t_a2 ... These properties represent static information about tasks which do not depend on the student nor do they change as the course is running.  Examples include which unit of the course the task belongs to, the difficulty level of the task, whether the task is multiple-choice or open response, etc.
 
 In order to access the state of a task per student, we need a this index:
 ###student_task
@@ -62,7 +62,7 @@ Analyzer A1's student-task state table. Naming convention - st_\<analyzer_id\>
 | state_2      |      |
 | state_3      |      |
 
-And similarly for other analyzers - st_a1, st_a2 ...  These properties represent of the state of the task for the state of the task for this student.  For instance, where or not the student has done this task, or how long the student spent the last time this task was done.  
+And similarly for other analyzers - st_a1, st_a2 ...  These properties represent of the state of the task for this student.  Examples of such properties are whether or not the student has done this task, how long the student spent the last time this task was done, the recommendation priority of this task, whether this task is in the unit of the course that the student is currently working on.  
 
 
 
