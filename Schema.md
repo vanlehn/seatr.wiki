@@ -17,7 +17,7 @@ Naming convention: c_\<analyzer_id\>
 | state_2   | dynamic property   |
 | state_3   | dynamic property   |
 
-And similarly for the other analyzers - c_a2, c_a3 .... The prop_* rows are static properties whose values are set when the course is defined, and do not change while the course is running.  Examples would be the level of mastery required to move on to the next unit (e.g., 80% correct), the number of quiz attempts allowed, etc.  The state_* rows are dynamic properties whose values change as the course is running, but the value of the property does not depend on the student.   Examples are the unit of the course that the instructor is currently teaching, whether tasks on exam 3 can be done as review, etc. 
+And similarly for the other analyzers - c_a2, c_a3 .... The prop_* rows are static properties whose values are set when the course is defined, and do not change while the course is running.  Examples would be the level of mastery required to move on to the next unit (e.g., 80% correct), the number of quiz attempts allowed, etc.  The state_* rows are dynamic properties whose values change as the course is running, but the value of the property does not depend on the student.   Examples are the unit of the course that the instructor is currently teaching, whether tasks on exam 3 can be done as review, etc. However, only the analyzer knows which rows are static and which are dynamic.  Seatr doesn't care about this distinction. 
 
 ###user
 | Column   | Description |
@@ -38,7 +38,7 @@ Naming convention: u_\<analyzer_id\>
 | state_2   | dynamic property   |
 | state_3   | dynamic property   |
 
-And similarly for the other analyzers - u_a2, u_a3 .... The prop_* rows are static properties whose values are set when the user is defined, and do not change while the course is running.  Examples would be their score on a placement exam or their year (freshman, sophomore..).  The state_* rows are dynamic properties whose values change as the course is running.   Examples are the total duration on the system, number of sessions, number of tasks dones, etc.  
+And similarly for the other analyzers - u_a2, u_a3 .... The prop_* rows are static properties whose values are set when the user is defined, and do not change while the course is running.  Examples would be their score on a placement exam or their year (freshman, sophomore..).  The state_* rows are dynamic properties whose values change as the course is running.   Examples are the total duration on the system, number of sessions, number of tasks dones, etc.  However, only the analyzer knows which rows are static and which are dynamic.  Seatr doesn't care about this distinction. 
 
 ###task
 Each task is going to be recorded on this table, from the user_id we can find the course_id and hence the analyzer, we join with that particular (t_analyzer) table to find the properties for that task.
@@ -57,9 +57,9 @@ Analyzer A1's task properties table. Naming convention - t_\<analyzer_id\>
 | task_id     |   Foreign key to task table   |
 | prop_1      |      |
 | prop_2      |      |
-| prop_3      |      |
+| state_1      |      |
 
-And similarly for other analyzers - t_a1, t_a2 ... These properties represent static information about tasks which do not depend on the student nor do they change as the course is running.  Examples include which unit of the course the task belongs to, the difficulty level of the task, whether the task is multiple-choice or open response, etc.
+And similarly for other analyzers - t_a1, t_a2 ... These properties represent static information about tasks which do not depend on the student.  Some properties might be static, such as: which unit of the course the task belongs to, the difficulty level of the task, whether the task is multiple-choice or open response, etc.  Other properties might be dynamic, such as:  whether the instructor has blocked access to this task because it is on a future exam.  Only the analyzer cares which properties are static and which are dynamic.
 
 ###student_task
 In order to access the state of a task per student, we need a this index:
@@ -80,7 +80,7 @@ Analyzer A1's student-task state table. Naming convention - st_\<analyzer_id\>
 | state_2      |      |
 | state_3      |      |
 
-And similarly for other analyzers - st_a1, st_a2 ...  These properties represent of the state of the task for this student.  Examples of such properties are whether or not the student has done this task, how long the student spent the last time this task was done, the recommendation priority of this task, whether this task is in the unit of the course that the student is currently working on.  
+And similarly for other analyzers - st_a1, st_a2 ...  These properties represent of the state of the task for this student.  It is hard to think of static properties, but examples of dynamic properties are: whether or not the student has done this task, how long the student spent the last time this task was done, the recommendation priority of this task, whether this task is in the unit of the course that the student is currently working on.  
 
 
 
