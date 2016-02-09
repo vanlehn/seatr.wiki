@@ -26,7 +26,7 @@ And similarly for the other analyzers - c_a2, c_a3 .... The prop_* rows are stat
 | course_id|      |
 The user's id is unique only within a course.  That is, id=5 can be used in two different course and would denote two possibly different people. 
 ###u_a1
-Analyzer A1: This table is going to store the properties of Users for Analyzer A1
+Analyzer A1: This table is going to store the properties of Users for Analyzer A1.  
 Naming convention: u_\<analyzer_id\>
 
 | Column   | Description |
@@ -41,7 +41,7 @@ Naming convention: u_\<analyzer_id\>
 And similarly for the other analyzers - u_a2, u_a3 .... The prop_* rows are static properties whose values are set when the user is defined, and do not change while the course is running.  Examples would be their score on a placement exam or their year (freshman, sophomore..).  The state_* rows are dynamic properties whose values change as the course is running.   Examples are the total duration on the system, number of sessions, number of tasks dones, etc.  However, only the analyzer knows which rows are static and which are dynamic.  Seatr doesn't care about this distinction. 
 
 ###task
-Each task is going to be recorded on this table, from the user_id we can find the course_id and hence the analyzer, we join with that particular (t_analyzer) table to find the properties for that task.
+Each task is going to be recorded on this table, from course_id we can find the analyzer, we join with that particular (t_analyzer) table to find the properties for that task.
 
 | Column      | Description |
 | --------    | ---- |
@@ -59,10 +59,10 @@ Analyzer A1's task properties table. Naming convention - t_\<analyzer_id\>
 | prop_2      |      |
 | state_1      |      |
 
-And similarly for other analyzers - t_a1, t_a2 ... These properties represent static information about tasks which do not depend on the student.  Some properties might be static, such as: which unit of the course the task belongs to, the difficulty level of the task, whether the task is multiple-choice or open response, etc.  Other properties might be dynamic, such as:  whether the instructor has blocked access to this task because it is on a future exam.  Only the analyzer cares which properties are static and which are dynamic.
+And similarly for other analyzers - t_a1, t_a2 ... These properties represent information about tasks which does not depend on the student.  Some properties might be static, such as: which unit of the course the task belongs to, the difficulty level of the task, whether the task is multiple-choice or open response, etc.  Other properties might be dynamic, such as:  whether the instructor has blocked access to this task because it is on a future exam.  Only the analyzer cares which properties are static and which are dynamic.
 
 ###student_task
-In order to access the state of a task per student, we need a this index:
+In order to access the state of a task per student, we need this index:
 
 | Column      | Description |
 | --------    | ---- |
@@ -80,8 +80,49 @@ Analyzer A1's student-task state table. Naming convention - st_\<analyzer_id\>
 | state_2      |      |
 | state_3      |      |
 
-And similarly for other analyzers - st_a1, st_a2 ...  These properties represent of the state of the task for this student.  It is hard to think of static properties, but examples of dynamic properties are: whether or not the student has done this task, how long the student spent the last time this task was done, the recommendation priority of this task, whether this task is in the unit of the course that the student is currently working on.  
+And similarly for other analyzers - st_a1, st_a2 ...  These properties represent of the state of the task for this student.  It is hard to think of static examples, but examples of dynamic properties are: whether or not the student has done this task, how long the student spent the last time this task was done, the recommendation priority of this task, whether this task is in the unit of the course that the student is currently working on.  
 
 
+###KC
+Each knowledge component (KC) is going to be recorded on this table, from the course_id we can find the analyzer.
+
+| Column      | Description |
+| --------    | ---- |
+| id          |      |
+| course_id|      |
+KC ids are unique only within a course.  Thus, id=5 in one course denotes a different KC than id=5 in a different course. 
+ 
+###k_a1
+Analyzer A1's task properties table. Naming convention - k_\<analyzer_id\>
+
+| Column      | Description |
+| --------    | ---- |
+| kc_id     |   Foreign key to kc table   |
+| prop_1      |      |
+| prop_2      |      |
+| state_1      |      |
+
+And similarly for other analyzers - t_a1, t_a2 ... These properties represent information about KC which does not depend on the student.  Some properties might be static, such as: which unit of the course the KC belongs to, the difficulty level of the KC, the learning transition rate parameter of the KC, the threshold for mastery of this KC, etc.  Other properties might be dynamic, such as:  whether the instructor has blocked access to this KC because it has not yet been explained in lecture.  Only the analyzer cares which properties are static and which are dynamic.
+
+###student_kc
+In order to access the state of a kc per student, we need this index:
+
+| Column      | Description |
+| --------    | ---- |
+| course_id |      |
+| student_id|      |
+| kc_id |        |
+
+###sk_a1
+Analyzer A1's student-kc state table. Naming convention - sk_\<analyzer_id\>
+
+| Column      | Description |
+| --------    | ---- |
+| sk_id     |   Foreign key to student_kc table   |
+| state_1      |      |
+| state_2      |      |
+| state_3      |      |
+
+And similarly for other analyzers - sk_a1, sk_a2 ...  These properties represent of the state of the KC for this student.  It is hard to think of static examples, but examples of dynamic properties are: the student's competence on this KC, how many tasks the student has done that include this KC,  how many tasks the student has done CORRECTLY that include this KC, etc.  As usual, only the analyzer cares about which rows are static and which are dynamic.
 
 
