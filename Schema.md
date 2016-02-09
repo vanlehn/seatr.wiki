@@ -91,7 +91,20 @@ Each knowledge component (KC) is going to be recorded on this table, from the co
 | id          |      |
 | course_id|      |
 KC ids are unique only within a course.  Thus, id=5 in one course denotes a different KC than id=5 in a different course. 
- 
+
+###tk_a1
+Analyzer A1's task_KC properties table. Naming convention - tk_\<analyzer_id\>
+
+| Column      | Description |
+| --------    | ---- |
+| task_id     |   Foreign key to task table   |
+| kc_id     |   Foreign key to kc table   |
+| prop_1      |      |
+| prop_2      |      |
+| state_1      |      |
+
+And similarly for other analyzers - tk_a1, tk_a2 ... These properties represent information about the relationship between a KC and a task.  This table is usually used simply to indicate whether a task involves a KC.  If so, there is a row in the table.  If not, then there is no row in the table.  Thus, no properties are needed, and that table only has two columns, task_id and kc_id.  Such a table is called a Q-matrix in the literature.  However, we can allow analyzers to include static and dynamic properties in the table.
+
 ###k_a1
 Analyzer A1's task properties table. Naming convention - k_\<analyzer_id\>
 
@@ -102,7 +115,7 @@ Analyzer A1's task properties table. Naming convention - k_\<analyzer_id\>
 | prop_2      |      |
 | state_1      |      |
 
-And similarly for other analyzers - t_a1, t_a2 ... These properties represent information about KC which does not depend on the student.  Some properties might be static, such as: which unit of the course the KC belongs to, the difficulty level of the KC, the learning transition rate parameter of the KC, the threshold for mastery of this KC, etc.  Other properties might be dynamic, such as:  whether the instructor has blocked access to this KC because it has not yet been explained in lecture.  Only the analyzer cares which properties are static and which are dynamic.
+And similarly for other analyzers - t_a1, t_a2 ... These properties represent information about KC which does not depend on the student nor on the task.  Some properties might be static, such as: which unit of the course the KC belongs to, the difficulty level of the KC, the learning transition rate parameter of the KC, the threshold for mastery of this KC, etc.  Other properties might be dynamic, such as:  whether the instructor has blocked access to this KC because it has not yet been explained in lecture.  Only the analyzer cares which properties are static and which are dynamic.
 
 ###student_kc
 In order to access the state of a kc per student, we need this index:
