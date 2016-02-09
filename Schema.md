@@ -30,6 +30,7 @@ And similarly for the other analyzers - c_a2, c_a3 .... The prop_* rows are stat
 | Column   | Description |
 | -------- | ---- |
 | id       |      |
+| external_id |   |
 | course_id|      |
 The user's id is unique only within a course.  That is, id=5 can be used in two different course and would denote two possibly different people. 
 ###s_a1
