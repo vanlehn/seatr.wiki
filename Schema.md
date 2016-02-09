@@ -39,7 +39,7 @@ Naming convention: u_a\<analyzer_id\>
 | Column   | Description |
 | -------- | ---- |
 | student_id     | Foreign key to user table |
-|course_id |                   |
+|course_id | Foreign key to course table     |
 | prop_1   | static property   |
 | prop_2   | static property   |
 | state_1   | dynamic property   |
