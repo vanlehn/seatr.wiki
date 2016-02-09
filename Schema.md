@@ -13,7 +13,7 @@
 
 ###c_a1
 Analyzer A1: This table is going to store the properties of the course for Analyzer A1. 
-Naming convention: c_\<analyzer_id\>
+Naming convention: c_a\<analyzer_id\>
 
 | Column   | Description |
 | -------- | ---- |
@@ -34,7 +34,7 @@ And similarly for the other analyzers - c_a2, c_a3 .... The prop_* rows are stat
 The user's id is unique only within a course.  That is, id=5 can be used in two different course and would denote two possibly different people. 
 ###s_a1
 Analyzer A1: This table is going to store the properties of Users for Analyzer A1.  
-Naming convention: u_\<analyzer_id\>
+Naming convention: u_a\<analyzer_id\>
 
 | Column   | Description |
 | -------- | ---- |
@@ -57,7 +57,7 @@ Each task is going to be recorded on this table, from course_id we can find the 
 Task ids are unique only within a course.  Thus, id=5 in one course denotes a different task than id=5 in a different course. 
  
 ###t_a1
-Analyzer A1's task properties table. Naming convention - t_\<analyzer_id\>
+Analyzer A1's task properties table. Naming convention - t_a\<analyzer_id\>
 
 | Column      | Description |
 | --------    | ---- |
@@ -78,7 +78,7 @@ In order to access the state of a task per student, we need this index:
 | task_id |        |
 
 ###st_a1
-Analyzer A1's student-task state table. Naming convention - st_\<analyzer_id\>
+Analyzer A1's student-task state table. Naming convention - st_a\<analyzer_id\>
 
 | Column      | Description |
 | --------    | ---- |
@@ -100,7 +100,7 @@ Each knowledge component (KC) is going to be recorded on this table, from the co
 KC ids are unique only within a course.  Thus, id=5 in one course denotes a different KC than id=5 in a different course. 
 
 ###tk_a1
-Analyzer A1's task_KC properties table. Naming convention - tk_\<analyzer_id\>
+Analyzer A1's task_KC properties table. Naming convention - tk_a\<analyzer_id\>
 
 | Column      | Description |
 | --------    | ---- |
@@ -113,7 +113,7 @@ Analyzer A1's task_KC properties table. Naming convention - tk_\<analyzer_id\>
 And similarly for other analyzers - tk_a1, tk_a2 ... These properties represent information about the relationship between a KC and a task.  This table is usually used simply to indicate whether a task involves a KC.  If so, there is a row in the table.  If not, then there is no row in the table.  Thus, no properties are needed, and that table only has two columns, task_id and kc_id.  Such a table is called a Q-matrix in the literature.  However, we can allow analyzers to include static and dynamic properties in the table.
 
 ###k_a1
-Analyzer A1's task properties table. Naming convention - k_\<analyzer_id\>
+Analyzer A1's task properties table. Naming convention - k_a\<analyzer_id\>
 
 | Column      | Description |
 | --------    | ---- |
@@ -134,7 +134,7 @@ In order to access the state of a kc per student, we need this index:
 | kc_id |        |
 
 ###sk_a1
-Analyzer A1's student-kc state table. Naming convention - sk_\<analyzer_id\>
+Analyzer A1's student-kc state table. Naming convention - sk_a\<analyzer_id\>
 
 | Column      | Description |
 | --------    | ---- |
