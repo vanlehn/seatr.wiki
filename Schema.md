@@ -5,7 +5,7 @@
 | analyzer_id |      |
 
 ###c_a1
-Analyzer A1: This table is going to store the properties of the course for Analyzer A1
+Analyzer A1: This table is going to store the properties of the course for Analyzer A1. 
 Naming convention: c_\<analyzer_id\>
 
 | Column   | Description |
@@ -40,16 +40,18 @@ Naming convention: u_\<analyzer_id\>
 
 And similarly for the other analyzers - u_a2, u_a3 .... The prop_* rows are static properties whose values are set when the user is defined, and do not change while the course is running.  Examples would be their score on a placement exam or their year (freshman, sophomore..).  The state_* rows are dynamic properties whose values change as the course is running.   Examples are the total duration on the system, number of sessions, number of tasks dones, etc.  
 
-Each task is going to be recorded on this table, from the user_id we can find the course_id and hence the analyzer, we join with that particular (t_analyzer) table to find the properties for that task.
 ###task
+Each task is going to be recorded on this table, from the user_id we can find the course_id and hence the analyzer, we join with that particular (t_analyzer) table to find the properties for that task.
+
 | Column      | Description |
 | --------    | ---- |
 | id          |      |
 | course_id|      |
-Task ids are unique only within a course.  Thus, id=5 in one course denotes a different task than id=5 in a different course.  
-
-Analyzer A1's task properties table. Naming convention - t_\<analyzer_id\>
+Task ids are unique only within a course.  Thus, id=5 in one course denotes a different task than id=5 in a different course. 
+ 
 ###t_a1
+Analyzer A1's task properties table. Naming convention - t_\<analyzer_id\>
+
 | Column      | Description |
 | --------    | ---- |
 | task_id     |   Foreign key to task table   |
@@ -59,16 +61,18 @@ Analyzer A1's task properties table. Naming convention - t_\<analyzer_id\>
 
 And similarly for other analyzers - t_a1, t_a2 ... These properties represent static information about tasks which do not depend on the student nor do they change as the course is running.  Examples include which unit of the course the task belongs to, the difficulty level of the task, whether the task is multiple-choice or open response, etc.
 
-In order to access the state of a task per student, we need a this index:
 ###student_task
+In order to access the state of a task per student, we need a this index:
+
 | Column      | Description |
 | --------    | ---- |
 | course_id |      |
 | student_id|      |
 | task_id |        |
 
-Analyzer A1's student-task state table. Naming convention - st_\<analyzer_id\>
 ###st_a1
+Analyzer A1's student-task state table. Naming convention - st_\<analyzer_id\>
+
 | Column      | Description |
 | --------    | ---- |
 | st_id     |   Foreign key to student_task table   |
