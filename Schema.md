@@ -10,7 +10,7 @@
 | -------- | ---- |
 | id       |      |
 | course_id|      |
-The user's id is unique only with a course.  That is, id=5 can be used in two different course and would denote two possibly different people. 
+The user's id is unique only within a course.  That is, id=5 can be used in two different course and would denote two possibly different people. 
 ###u_a1
 Analyzer A1: This table is going to store the properties of Users for Analyzer A1
 Naming convention: u_\<analyzer_id\>
@@ -29,7 +29,7 @@ Each task is going to be recorded on this table, from the user_id we can find th
 | --------    | ---- |
 | id          |      |
 | course_id|      |
-Task ids are unique only with a course.  Thus, id=5 in one course denotes a different task than id=5 in a different course.
+Task ids are unique only within a course.  Thus, id=5 in one course denotes a different task than id=5 in a different course.
 Analyzer A1's task properties table. Naming convention - t_\<analyzer_id\>
 ###t_a1
 | Column      | Description |
