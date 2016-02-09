@@ -1,8 +1,9 @@
-###Analyzer
+###analyzer
 | Column | Description |
 | -------| ----------- |
 | id     |             |
 | name   |             |
+| description   |      |
 
 ###course
 | Column      | Description |
