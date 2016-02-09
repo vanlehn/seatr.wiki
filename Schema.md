@@ -4,6 +4,20 @@
 | id          |      |
 | analyzer_id |      |
 
+###c_a1
+Analyzer A1: This table is going to store the properties of the course for Analyzer A1
+Naming convention: c_\<analyzer_id\>
+
+| Column   | Description |
+| -------- | ---- |
+| course_id     | Foreign key to course table |
+| prop_1   | static property   |
+| prop_2   | static property   |
+| state_1   | dynamic property   |
+| state_2   | dynamic property   |
+| state_3   | dynamic property   |
+
+And similarly for the other analyzers - c_a2, c_a3 .... The prop_* rows are static properties whose values are set when the course is defined, and do not change while the course is running.  Examples would be the level of mastery required to move on to the next unit (e.g., 80% correct), the number of quiz attempts allowed, etc.  The state_* rows are dynamic properties whose values change as the course is running, but the value of the property does not depend on the student.   Examples are the unit of the course that the instructor is currently teaching, whether tasks on exam 3 can be done as review, etc. 
 
 ###user
 | Column   | Description |
