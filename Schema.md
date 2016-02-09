@@ -76,9 +76,11 @@ In order to access the state of a task per student, we need this index:
 
 | Column      | Description |
 | --------    | ---- |
-| course_id |      |
-| student_id|      |
+| id        |      |
+| student_id| foreign key to student table, internal student id |
 | task_id |        |
+
+There is no need to add course_id here since we can uniquely identify the student/course using the internal student_id
 
 ###st_a1
 Analyzer A1's student-task state table. Naming convention - st_a\<analyzer_id\>
