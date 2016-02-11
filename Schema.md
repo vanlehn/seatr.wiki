@@ -14,6 +14,7 @@
 ###course_analyzer
 | Column      | Description |
 | --------    | ---- |
+| id          |      |
 | course_id   |      |
 | analyzer_id |      |
 | active      |      |
