@@ -9,6 +9,7 @@
 | Column      | Description |
 | --------    | ---- |
 | id          |      |
+| external_id |      |
 | description |      |
 
 ###course_analyzer
