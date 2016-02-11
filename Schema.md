@@ -9,7 +9,14 @@
 | Column      | Description |
 | --------    | ---- |
 | id          |      |
+| description |      |
+
+###course_analyzer
+| Column      | Description |
+| --------    | ---- |
+| course_id   |      |
 | analyzer_id |      |
+| active      |      |
 
 ###c_a1
 Analyzer A1: This table is going to store the properties of the course for Analyzer A1. 
