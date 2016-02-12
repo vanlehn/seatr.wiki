@@ -159,4 +159,11 @@ Analyzer A1's student-kc state table. Naming convention - sk_a\<analyzer_id\>
 
 And similarly for other analyzers - sk_a1, sk_a2 ...  These properties represent of the state of the KC for this student.  It is hard to think of static examples, but examples of dynamic properties are: the student's competence on this KC, how many tasks the student has done that include this KC,  how many tasks the student has done CORRECTLY that include this KC, etc.  As usual, only the analyzer cares about which rows are static and which are dynamic.
 
+###events_courseA
+Record all the instructional events of all the students in one course
+| timestamp | event_content|
+| --------    | ---- |
+| 201602120901234|   student A got task A correctly   |
+| 201602120903234|   student A started to work on task B   |
+The table is like a log file without any bookkeeping information. Playing back these instructional events can recover a student's state at a given time point in the history. 
 
