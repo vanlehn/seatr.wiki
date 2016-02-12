@@ -161,9 +161,11 @@ And similarly for other analyzers - sk_a1, sk_a2 ...  These properties represent
 
 ###events_courseA
 Record all the instructional events of all the students in one course
+
 | timestamp | event_content|
 | --------    | ---- |
-| 201602120901234|   student A got task A correctly   |
-| 201602120903234|   student A started to work on task B   |
+| 201602120901234  |   student A got task A correctly   |
+| 201602120903234  |   student A started to work on task B   |
+
 The table is like a log file without any bookkeeping information. Playing back these instructional events can recover a student's state at a given time point in the history. 
 
