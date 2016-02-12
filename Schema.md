@@ -12,7 +12,7 @@
 | external_id |      |
 | description |      |
 
-###course_analyzer
+###course_analyzer_map
 | Column      | Description |
 | --------    | ---- |
 | id          |      |
