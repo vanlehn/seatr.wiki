@@ -1,2 +1,4 @@
 * How does an update API request look? what are the things that need to be updated in each update query - eg: in updateStudent, do we update only its properties?
+* Does a delete request delete only the records in the analyzer table or deletes the entire entity itself, 
+for eg. How will we differentiate whether the course needs to be deleted or just a particular analyzer mapped to a course? 
 
