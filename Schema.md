@@ -74,6 +74,7 @@ Analyzer A1's task properties table. Naming convention - t_a\<analyzer_id\>
 | Column      | Description |
 | --------    | ---- |
 | task_id     |   Foreign key to task table   |
+| course_id   | Foreign key to course table   |
 | prop_1      |      |
 | prop_2      |      |
 | state_1      |      |
