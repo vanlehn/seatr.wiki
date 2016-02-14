@@ -5,3 +5,5 @@ for eg. How will we differentiate whether the course needs to be deleted or just
 
 * Will there be multiple analyzers linked to a single student and a single task, like it is for a course 
 
+* What are the exact response codes and messages, we need to create a separate document for all of that.
+
