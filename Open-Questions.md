@@ -7,3 +7,5 @@ for eg. How will we differentiate whether the course needs to be deleted or just
 
 * What are the exact response codes and messages, we need to create a separate document for all of that.
 
+* Do we need a GET request to return a student and all related analyzers?
+
