@@ -26,6 +26,7 @@ Naming convention: c_a\<analyzer_id\>
 
 | Column   | Description |
 | -------- | ---- |
+| id       |      |
 | course_id     | Foreign key to course table |
 | prop_1   | static property   |
 | prop_2   | static property   |
@@ -48,6 +49,7 @@ Naming convention: s_a\<analyzer_id\>
 
 | Column   | Description |
 | -------- | ---- |
+| id       |      |
 | student_id     | Foreign key to user table |
 |course_id | Foreign key to course table |
 | prop_1   | static property   |
@@ -73,6 +75,7 @@ Analyzer A1's task properties table. Naming convention - t_a\<analyzer_id\>
 
 | Column      | Description |
 | --------    | ---- |
+| id          |      |
 | task_id     |   Foreign key to task table   |
 | course_id   | Foreign key to course table   |
 | prop_1      |      |
@@ -97,6 +100,7 @@ Analyzer A1's student-task state table. Naming convention - st_a\<analyzer_id\>
 
 | Column      | Description |
 | --------    | ---- |
+| id          |      |
 | st_id     |   Foreign key to student_task table   |
 | state_1      |      |
 | state_2      |      |
