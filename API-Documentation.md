@@ -104,3 +104,86 @@
 ####Request Sample
       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/courses/1?external_course_id=36
 
+## Task 
+
+### Task Create
+####Request format and body - POST: 
+    {URL}/seatr/rest/tasks/1
+    {
+      "external_course_id": <string>,
+      "external_task_id": <string>,
+      "s_difficulty_level": <double>
+    }
+####Request Sample
+     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/tasks/1
+    {
+      "external_course_id": 35,
+      "external_task_id": "45",
+      "s_difficulty_level": 10
+    }
+####Output Sample
+    {
+      "message": "task created",
+      "status": "success"
+    }
+
+### Task Update
+####Request format and body - PUT: 
+    {URL}/seatr/rest/tasks/1
+    {
+      "external_course_id": <string>,
+      "external_task_id": <string>,
+      "s_difficulty_level": <double>
+    }
+####Request Sample
+     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/tasks/1
+    {
+      "external_course_id": 35,
+      "external_task_id": "45",
+      "s_difficulty_level": 112
+    }
+####Output Sample
+    {
+      "message": "task updated",
+      "status": "success"
+    }
+
+### Task Get
+####Request format - GET: 
+    {URL}/seatr/rest/tasks/1?external_task_id=<String>&external_course_id=<String>
+
+####Request Sample
+       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/tasks/1?external_task_id=45&external_course_id=36
+
+####Output Sample
+    {
+      "external_course_id": "36",
+      "external_task_id": "45",
+      "s_difficulty_level": 112
+    }
+
+### Task Delete
+####Request format - DELETE: 
+    {URL}/seatr/rest/tasks?external_task_id=<String>&external_course_id=<String>
+
+####Request Sample
+       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/tasks?external_task_id=45&external_course_id=35
+
+####Output Sample
+    {
+      "message": "task deleted",
+      "status": "success"
+    }
+
+### Task Delete -1
+####Request format - DELETE: 
+    {URL}/seatr/rest/tasks/1?external_course_id=<String>&external_task_id=<String>
+
+####Request Sample
+        http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/tasks/1?external_course_id=36&external_task_id=45
+
+####Output Sample
+    {
+      "message": "task analyzer record deleted",
+      "status": "success"
+    }
