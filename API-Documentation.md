@@ -90,3 +90,17 @@
       "teaching_unit": "kinetics"
     }
 
+### Course Get
+####Request format - GET: 
+    {URL}/seatr/rest/courses/1?external_course_id=<string>
+
+####Request Sample
+      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/courses/1?external_course_id=36
+
+### Course Get
+####Request format - DELETE: 
+    {URL}/seatr/rest/courses/1?external_course_id=<string>
+
+####Request Sample
+      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/courses/1?external_course_id=36
+
