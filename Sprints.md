@@ -10,7 +10,7 @@
 * The installation process has been updated to reflect any changes in the story.
 * All code produced is in source control. 
 
-**Average Velocity**: __ hours/sprint
+**Average Velocity**: 8 points/sprint
 
 **Strengths**:
 * 
