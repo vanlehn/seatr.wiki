@@ -214,3 +214,16 @@
       "message":"student_task created",
       "status":"success"
     }
+
+##Get Recommended Tasks
+
+####Request format - GET: 
+    {URL}/seatr/rest/gettasks?external_student_id=<String>&external_course_id=<String>&number_of_tasks=<String>
+
+####Request Sample
+    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/gettasks?external_student_id=20&external_course_id=36&number_of_tasks=10
+
+####Output Sample
+    [
+     "45"
+    ]
