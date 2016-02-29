@@ -1,3 +1,4 @@
+
 ####Note: All APIs receive application/json in the body and also return application/json
 ## Student 
 
@@ -18,6 +19,12 @@
        "s_placement_score": 20.3421,
        "s_year":"sophomore"
     }
+####Output sample
+    {
+      "message": "student created",
+      "status": "success"
+    }
+
 
 ### Student Update
 ####Request format and body - PUT: 
@@ -37,6 +44,13 @@
        "s_year":"sophomore"
     }
 
+####Output sample
+    {
+      "message": "student updated",
+      "status": "success"
+    }
+
+
 ### Student Get
 ####Request format - GET: 
     {URL}/seatr/rest/students/1?external_student_id=<string>&external_course_id=<string>
@@ -44,6 +58,13 @@
 ####Request Sample
      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/students/1?external_student_id=21&external_course_id=35
 
+####Output sample
+      {
+        "external_course_id": "36",
+        "external_student_id": "20",
+        "s_placement_score": 20.3421,
+        "s_year": "sophomore"
+      }
 
 ### Student Delete
 ####Request format - DELETE: 
@@ -51,6 +72,12 @@
 
 ####Request Sample
      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/students/1?external_student_id=21&external_course_id=35
+
+####Output sample
+      {
+        "message": "student analyzer record deleted",
+        "status": "success"
+      }
 
 ## Course 
 
@@ -71,6 +98,11 @@
       "threshold": 43.0,
       "teaching_unit": "kinetics"
     }
+####Output sample
+    {
+      "message": "course created",
+      "status": "success"
+    }
 
 ### Course Update
 ####Request format and body - PUT: 
@@ -89,7 +121,11 @@
       "threshold": 43.0,
       "teaching_unit": "kinetics"
     }
-
+####Output sample
+    {
+      "message": "course updated",
+      "status": "success"
+    }
 ### Course Get
 ####Request format - GET: 
     {URL}/seatr/rest/courses/1?external_course_id=<string>
@@ -97,12 +133,26 @@
 ####Request Sample
       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/courses/1?external_course_id=36
 
-### Course Get
+####Output sample
+    {
+      "description": "Physics 101",
+      "external_course_id": "36",
+      "teaching_unit": "kinetics",
+      "threshold": 43
+    }
+
+### Course Delete
 ####Request format - DELETE: 
     {URL}/seatr/rest/courses/1?external_course_id=<string>
 
 ####Request Sample
       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/courses/1?external_course_id=36
+
+####Output sample
+      {
+        "message": "course analyzer record deleted",
+        "status": "success"
+      }
 
 ## Task 
 
