@@ -227,3 +227,47 @@
     [
      "45"
     ]
+
+## Submit KC
+####Request format and body - POST: 
+    {URL}/seatr/rest/kc/createkc/1
+    {
+      "external_course_id": 35,
+      "external_kc_id": "210",
+      "s_unit": 10
+    }
+####Request Sample
+      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/kc/createkc/1
+    {
+      "external_course_id": 35,
+      "external_kc_id": "210",
+      "s_unit": 10
+    }
+####Output Sample
+    {
+      "message": "kc created",
+      "status": "success"
+    }
+
+## Submit KC-Task
+####Request format and body - POST: 
+    {URL}/seatr/rest/kc/mapkctask/1
+    {
+      "external_course_id": 35,
+      "external_kc_id": "210",
+      "external_task_id": "43",
+      "min_mastery_level": 10
+    }
+####Request Sample
+      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/kc/mapkctask/1
+    {
+      "external_course_id": 35,
+      "external_kc_id": "210",
+      "external_task_id": "43",
+      "min_mastery_level": 10
+    }
+####Output Sample
+    {
+      "message": "KC task map created",
+      "status": "success"
+    }
