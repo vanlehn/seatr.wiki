@@ -2,7 +2,7 @@
 ## Student 
 
 ### Student Create
-####Request format - POST: 
+####Request format and body - POST: 
      {URL}/seatr/rest/students/1
      {
        "external_student_id": <string>, 
@@ -20,7 +20,7 @@
     }
 
 ### Student Update
-####Request format - PUT: 
+####Request format and body - PUT: 
      {URL}/seatr/rest/students/1
      {
        "external_student_id": <string>, 
@@ -51,3 +51,42 @@
 
 ####Request Sample
      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/students/1?external_student_id=21&external_course_id=35
+
+## Course 
+
+### Course Create
+####Request format and body - POST: 
+    {URL}/seatr/rest/courses/1
+    {
+      "external_course_id": <string>,
+      "description": <string>,
+      "threshold": <double>,
+      "teaching_unit": <string>
+    }
+####Request Sample
+    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/courses/1
+    {
+      "external_course_id": 36,
+      "description": "Physics 101",
+      "threshold": 43.0,
+      "teaching_unit": "kinetics"
+    }
+
+### Course Update
+####Request format and body - PUT: 
+    {URL}/seatr/rest/courses/1
+    {
+      "external_course_id": <string>,
+      "description": <string>,
+      "threshold": <double>,
+      "teaching_unit": <string>
+    }
+####Request Sample
+    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/courses/1
+    {
+      "external_course_id": 36,
+      "description": "Physics 101",
+      "threshold": 43.0,
+      "teaching_unit": "kinetics"
+    }
+
