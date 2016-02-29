@@ -187,3 +187,30 @@
       "message": "task analyzer record deleted",
       "status": "success"
     }
+
+## Submit Task Response
+
+### Student Task Create
+####Request format and body - POST: 
+    {URL}/seatr/rest/studenttasks/1
+    {
+      "external_student_id": <String>, 
+      "external_course_id": <String>,
+      "external_task_id": <String>,
+      "d_status": <String>,
+      "d_time_lastattempt": <Integer>
+    }
+####Request Sample
+     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/studenttasks/1
+    {
+      "external_student_id": 20, 
+      "external_course_id": 35,
+      "external_task_id": 43,
+      "d_status": "done",
+      "d_time_lastattempt": 1455410167
+    }
+####Output Sample
+    {
+      "message":"student_task created",
+      "status":"success"
+    }
