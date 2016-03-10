@@ -4,7 +4,7 @@
 
 ### Student Create
 ####Request format and body - POST: 
-     {URL}/seatr/rest/students/1
+     {URL}/seatr/rest/analyzer/1/students
      {
        "external_student_id": <string>, 
        "external_course_id": <string>,
@@ -12,7 +12,7 @@
        "s_year":<string>
     }
 ####Request Sample
-    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/students/1
+    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/students
     {
        "external_student_id": 21, 
        "external_course_id": 35,
@@ -28,7 +28,7 @@
 
 ### Student Update
 ####Request format and body - PUT: 
-     {URL}/seatr/rest/students/1
+     {URL}/seatr/rest/analyzer/1/students
      {
        "external_student_id": <string>, 
        "external_course_id": <string>,
@@ -36,7 +36,7 @@
        "s_year":<string>
     }
 ####Request Sample
-    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/students/1
+    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/students
     {
        "external_student_id": 21, 
        "external_course_id": 35,
@@ -53,10 +53,10 @@
 
 ### Student Get
 ####Request format - GET: 
-    {URL}/seatr/rest/students/1?external_student_id=<string>&external_course_id=<string>
+    {URL}/seatr/rest/analyzer/1/students?external_student_id=<string>&external_course_id=<string>
 
 ####Request Sample
-     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/students/1?external_student_id=21&external_course_id=35
+     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/students?external_student_id=21&external_course_id=35
 
 ####Output sample
       {
@@ -68,10 +68,10 @@
 
 ### Student Delete
 ####Request format - DELETE: 
-    {URL}/seatr/rest/students/1?external_student_id=<string>&external_course_id=<string>
+    {URL}/seatr/rest/analyzer/1/students?external_student_id=<string>&external_course_id=<string>
 
 ####Request Sample
-     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/students/1?external_student_id=21&external_course_id=35
+     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/students?external_student_id=21&external_course_id=35
 
 ####Output sample
       {
@@ -83,7 +83,7 @@
 
 ### Course Create
 ####Request format and body - POST: 
-    {URL}/seatr/rest/courses/1
+    {URL}/seatr/rest/analyzer/1/courses/
     {
       "external_course_id": <string>,
       "description": <string>,
@@ -91,7 +91,7 @@
       "teaching_unit": <string>
     }
 ####Request Sample
-    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/courses/1
+    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/courses/
     {
       "external_course_id": 36,
       "description": "Physics 101",
@@ -106,7 +106,7 @@
 
 ### Course Update
 ####Request format and body - PUT: 
-    {URL}/seatr/rest/courses/1
+    {URL}/seatr/rest/analyzer/1/courses/
     {
       "external_course_id": <string>,
       "description": <string>,
@@ -114,7 +114,7 @@
       "teaching_unit": <string>
     }
 ####Request Sample
-    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/courses/1
+    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/courses/
     {
       "external_course_id": 36,
       "description": "Physics 101",
@@ -128,10 +128,10 @@
     }
 ### Course Get
 ####Request format - GET: 
-    {URL}/seatr/rest/courses/1?external_course_id=<string>
+    {URL}/seatr/rest/analyzer/1/courses/?external_course_id=<string>
 
 ####Request Sample
-      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/courses/1?external_course_id=36
+      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/courses/?external_course_id=36
 
 ####Output sample
     {
@@ -143,10 +143,10 @@
 
 ### Course Delete
 ####Request format - DELETE: 
-    {URL}/seatr/rest/courses/1?external_course_id=<string>
+    {URL}/seatr/rest/analyzer/1/courses/?external_course_id=<string>
 
 ####Request Sample
-      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/courses/1?external_course_id=36
+      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/courses/?external_course_id=36
 
 ####Output sample
       {
@@ -158,14 +158,14 @@
 
 ### Task Create
 ####Request format and body - POST: 
-    {URL}/seatr/rest/tasks/1
+    {URL}/seatr/rest/analyzer/1/tasks
     {
       "external_course_id": <string>,
       "external_task_id": <string>,
       "s_difficulty_level": <double>
     }
 ####Request Sample
-     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/tasks/1
+     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/tasks
     {
       "external_course_id": 35,
       "external_task_id": "45",
@@ -179,14 +179,14 @@
 
 ### Task Update
 ####Request format and body - PUT: 
-    {URL}/seatr/rest/tasks/1
+    {URL}/seatr/rest/analyzer/1/tasks
     {
       "external_course_id": <string>,
       "external_task_id": <string>,
       "s_difficulty_level": <double>
     }
 ####Request Sample
-     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/tasks/1
+     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/tasks
     {
       "external_course_id": 35,
       "external_task_id": "45",
@@ -200,10 +200,10 @@
 
 ### Task Get
 ####Request format - GET: 
-    {URL}/seatr/rest/tasks/1?external_task_id=<String>&external_course_id=<String>
+    {URL}/seatr/rest/analyzer/1/tasks?external_task_id=<String>&external_course_id=<String>
 
 ####Request Sample
-       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/tasks/1?external_task_id=45&external_course_id=36
+       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/tasks?external_task_id=45&external_course_id=36
 
 ####Output Sample
     {
@@ -227,10 +227,10 @@
 
 ### Task Delete -1
 ####Request format - DELETE: 
-    {URL}/seatr/rest/tasks/1?external_course_id=<String>&external_task_id=<String>
+    {URL}/seatr/rest/analyzer/1/tasks?external_course_id=<String>&external_task_id=<String>
 
 ####Request Sample
-        http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/tasks/1?external_course_id=36&external_task_id=45
+        http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/tasks?external_course_id=36&external_task_id=45
 
 ####Output Sample
     {
@@ -242,7 +242,7 @@
 
 ### Student Task Create
 ####Request format and body - POST: 
-    {URL}/seatr/rest/studenttasks/1
+    {URL}/seatr/rest/analyzer/1/studenttasks
     {
       "external_student_id": <String>, 
       "external_course_id": <String>,
@@ -251,7 +251,7 @@
       "d_time_lastattempt": <Integer>
     }
 ####Request Sample
-     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/studenttasks/1
+     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/studenttasks
     {
       "external_student_id": 20, 
       "external_course_id": 35,
@@ -280,14 +280,14 @@
 
 ## Submit KC
 ####Request format and body - POST: 
-    {URL}/seatr/rest/kc/createkc/1
+    {URL}/seatr/rest/analyzer/1/kc/createkc/
     {
       "external_course_id": 35,
       "external_kc_id": "210",
       "s_unit": 10
     }
 ####Request Sample
-      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/kc/createkc/1
+      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/kc/createkc/
     {
       "external_course_id": 35,
       "external_kc_id": "210",
@@ -301,7 +301,7 @@
 
 ## Submit KC-Task
 ####Request format and body - POST: 
-    {URL}/seatr/rest/kc/mapkctask/1
+    {URL}/seatr/rest/analyzer/1/kc/mapkctask
     {
       "external_course_id": 35,
       "external_kc_id": "210",
@@ -309,7 +309,7 @@
       "min_mastery_level": 10
     }
 ####Request Sample
-      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/kc/mapkctask/1
+      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/kc/mapkctask
     {
       "external_course_id": 35,
       "external_kc_id": "210",
