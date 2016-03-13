@@ -4,7 +4,7 @@
 
 ### Student Create
 ####Request format and body - POST: 
-     {URL}/seatr/rest/analyzer/1/students
+     {URL}/seatr/rest/analyzer/<Integer>/students
      {
        "external_student_id": <string>, 
        "external_course_id": <string>,
@@ -28,7 +28,7 @@
 
 ### Student Update
 ####Request format and body - PUT: 
-     {URL}/seatr/rest/analyzer/1/students
+     {URL}/seatr/rest/analyzer/<Integer>/students
      {
        "external_student_id": <string>, 
        "external_course_id": <string>,
@@ -53,7 +53,7 @@
 
 ### Student Get
 ####Request format - GET: 
-    {URL}/seatr/rest/analyzer/1/students?external_student_id=<string>&external_course_id=<string>
+    {URL}/seatr/rest/analyzer/<Integer>/students?external_student_id=<string>&external_course_id=<string>
 
 ####Request Sample
      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/students?external_student_id=21&external_course_id=35
@@ -68,7 +68,7 @@
 
 ### Student Delete
 ####Request format - DELETE: 
-    {URL}/seatr/rest/analyzer/1/students?external_student_id=<string>&external_course_id=<string>
+    {URL}/seatr/rest/analyzer/<Integer>/students?external_student_id=<string>&external_course_id=<string>
 
 ####Request Sample
      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/students?external_student_id=21&external_course_id=35
@@ -79,11 +79,24 @@
         "status": "success"
       }
 
+### Student Delete All Analyzers
+####Request format - DELETE: 
+    {URL}/seatr/rest/students?external_student_id=<string>&external_course_id=<string>
+
+####Request Sample
+     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/students?external_student_id=21&external_course_id=35
+
+####Output sample
+      {
+        "message": "student deleted",
+        "status": "success"
+      }
+
 ## Course 
 
 ### Course Create
 ####Request format and body - POST: 
-    {URL}/seatr/rest/analyzer/1/courses/
+    {URL}/seatr/rest/analyzer/<Integer>/courses/
     {
       "external_course_id": <string>,
       "description": <string>,
@@ -106,7 +119,7 @@
 
 ### Course Update
 ####Request format and body - PUT: 
-    {URL}/seatr/rest/analyzer/1/courses/
+    {URL}/seatr/rest/analyzer/<Integer>/courses/
     {
       "external_course_id": <string>,
       "description": <string>,
@@ -128,7 +141,7 @@
     }
 ### Course Get
 ####Request format - GET: 
-    {URL}/seatr/rest/analyzer/1/courses/?external_course_id=<string>
+    {URL}/seatr/rest/analyzer/<Integer>/courses/?external_course_id=<String>
 
 ####Request Sample
       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/courses/?external_course_id=36
@@ -143,7 +156,7 @@
 
 ### Course Delete
 ####Request format - DELETE: 
-    {URL}/seatr/rest/analyzer/1/courses/?external_course_id=<string>
+    {URL}/seatr/rest/analyzer/<Integer>/courses/?external_course_id=<String>
 
 ####Request Sample
       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/courses/?external_course_id=36
@@ -154,11 +167,25 @@
         "status": "success"
       }
 
+
+### Course Delete All Analyzers
+####Request format - DELETE: 
+    {URL}/seatr/rest/courses/?external_course_id=<string>
+
+####Request Sample
+      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/courses/?external_course_id=36
+
+####Output sample
+      {
+        "message": "course deleted",
+        "status": "success"
+      }
+
 ## Task 
 
 ### Task Create
 ####Request format and body - POST: 
-    {URL}/seatr/rest/analyzer/1/tasks
+    {URL}/seatr/rest/analyzer/<Integer>/tasks
     {
       "external_course_id": <string>,
       "external_task_id": <string>,
@@ -179,7 +206,7 @@
 
 ### Task Update
 ####Request format and body - PUT: 
-    {URL}/seatr/rest/analyzer/1/tasks
+    {URL}/seatr/rest/analyzer/<Integer>/tasks
     {
       "external_course_id": <string>,
       "external_task_id": <string>,
@@ -200,7 +227,7 @@
 
 ### Task Get
 ####Request format - GET: 
-    {URL}/seatr/rest/analyzer/1/tasks?external_task_id=<String>&external_course_id=<String>
+    {URL}/seatr/rest/analyzer/<Integer>/tasks?external_task_id=<String>&external_course_id=<String>
 
 ####Request Sample
        http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/tasks?external_task_id=45&external_course_id=36
@@ -214,6 +241,19 @@
 
 ### Task Delete
 ####Request format - DELETE: 
+    {URL}/seatr/rest/analyzer/<Integer>/tasks?external_course_id=<String>&external_task_id=<String>
+
+####Request Sample
+        http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/tasks?external_course_id=36&external_task_id=45
+
+####Output Sample
+    {
+      "message": "task analyzer record deleted",
+      "status": "success"
+    }
+
+### Task Delete All Analyzers
+####Request format - DELETE: 
     {URL}/seatr/rest/tasks?external_task_id=<String>&external_course_id=<String>
 
 ####Request Sample
@@ -222,19 +262,6 @@
 ####Output Sample
     {
       "message": "task deleted",
-      "status": "success"
-    }
-
-### Task Delete -1
-####Request format - DELETE: 
-    {URL}/seatr/rest/analyzer/1/tasks?external_course_id=<String>&external_task_id=<String>
-
-####Request Sample
-        http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/tasks?external_course_id=36&external_task_id=45
-
-####Output Sample
-    {
-      "message": "task analyzer record deleted",
       "status": "success"
     }
 
