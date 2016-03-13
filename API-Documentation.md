@@ -2,26 +2,38 @@
 ####Note: All APIs receive application/json in the body and also return application/json
 
 # APIs
-###[Student](#student)
+**[Student](#student)**
 - [Student Create](#student-create)
 - [Student Update](#student-update)
 - [Student Get](#student-get)
 - [Student Delete](#student-delete)
 - [Student Delete All Analyzers](#student-delete-all-analyzers)
 
-###[Course](#course)
+**[Course](#course)**
 - [Course Create](#course-create)
 - [Course Update](#course-update)
 - [Course Get](#course-get)
 - [Course Delete](#course-delete)
 - [Course Delete All Analyzers](#course-delete-all-analyzers)
 
-###[Task](#task)
+**[Task](#task)**
 - [Task Create](#task-create)
 - [Task Update](#task-update)
 - [Task Get](#task-get)
 - [Task Delete](#task-delete)
 - [Task Delete All Analyzers](#task-delete-all-analyzers)
+
+**[Submit Task Response](#submit-task-response)**
+
+**[Get Recommended Tasks](#get-recommended-tasks)**
+
+**[Submit KC](#submit-kc)**
+
+**[Submit KC Task](#submit-kc-task)**
+
+**[Copy KC Mapping between analyzers](#copy-kc-mapping-between-analyzers)**
+
+
 
 ## Student 
 
