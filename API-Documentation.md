@@ -348,3 +348,22 @@
       "message": "KC task map created",
       "status": "success"
     }
+
+### Copy KC Mapping between analyzers
+####Request format - POST: 
+    {URL}/seatr/rest/copykcmap
+
+####Request Sample
+    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/copykcmap
+    {
+        "replace": false,
+        "external_course_id": 37,
+        "from_analyzer_id": 1,
+        "to_analyzer_id": 2
+    }
+
+####Output Sample
+    {
+      "message": "knowledge component - task mapping copied",
+      "status": "success"
+    }
