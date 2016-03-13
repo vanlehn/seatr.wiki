@@ -352,6 +352,12 @@
 ### Copy KC Mapping between analyzers
 ####Request format - POST: 
     {URL}/seatr/rest/copykcmap
+    {
+        "replace": <Boolean>,
+        "external_course_id": <Integer>,
+        "from_analyzer_id": <Integer>,
+        "to_analyzer_id": <Integer>
+    }
 
 ####Request Sample
     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/copykcmap
