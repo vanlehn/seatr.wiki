@@ -369,19 +369,36 @@
 ####Request format and body - POST: 
     {URL}/seatr/rest/analyzer/1/kc/mapkctask
     {
-      "external_course_id": 35,
-      "external_kc_id": "210",
-      "external_task_id": "43",
-      "min_mastery_level": 10
+      "replace" : <Boolean>,
+      "tkaReader":[
+        {
+         "external_course_id": <Integer>,
+         "external_kc_id": <Integer>,
+         "external_task_id": <Integer>,
+         "min_mastery_level": <Integer>
+        }
+      ]
     }
 ####Request Sample
       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/kc/mapkctask
     {
-      "external_course_id": 35,
-      "external_kc_id": "210",
-      "external_task_id": "43",
-      "min_mastery_level": 10
-    }
+      "replace" : "true",
+      "tkaReader":[
+        {
+         "external_course_id": 37,
+         "external_kc_id": "212",
+         "external_task_id": "49",
+         "min_mastery_level": 10
+        },
+        {
+         "external_course_id": 37,
+         "external_kc_id": "212",
+         "external_task_id": "50",
+         "min_mastery_level": 10
+        }
+
+        ]
+      }
 ####Output Sample
     {
       "message": "KC task map created",
