@@ -33,6 +33,8 @@
 
 **[Copy KC Mapping between analyzers](#copy-kc-mapping-between-analyzers)**
 
+**[Response Codes](#response-codes)**
+
 **[Error Messages](#error-messages)**
 
 ## Student 
@@ -60,7 +62,6 @@
       "status": "success"
     }
 
-
 ### Student Update
 ####Request format and body - PUT: 
      {URL}/seatr/rest/analyzer/<Integer>/students
@@ -84,7 +85,6 @@
       "message": "student updated",
       "status": "success"
     }
-
 
 ### Student Get
 ####Request format - GET: 
@@ -113,6 +113,10 @@
         "message": "student analyzer record deleted",
         "status": "success"
       }
+####Possible Response Codes
+* Success - 200 OK
+* Error - 404 Not Found
+* Invalid Request - 400 Bad Request
 
 ### Student Delete All Analyzers
 ####Request format - DELETE: 
@@ -409,6 +413,27 @@
       "status": "success"
     }
 
+##Response Codes
+###POST
+       * Success - 201 Created 
+       * Error - 200 OK
+       * Invalid Request - 400 Bad Request
+###PUT
+       * Success - 200 OK 
+       * Error - 404 Not Found
+       * Invalid Request - 400 Bad Request
+
+###GET
+       * Success - 200 OK 
+       * Error - 404 Not Found
+       * Invalid Request - 400 Bad Request
+
+###DELETE
+       * Success - 200 OK 
+       * Error - 404 Not Found
+       * Invalid Request - 400 Bad Request
+
+
 ##Error messages
         STUDENT_NOT_FOUND("student not found"),
 	STUDENT_CREATED("student created"),
@@ -460,4 +485,3 @@
 	COURSE_ANALYZER_MAP_NOT_FOUND("course analyzer mapping not found"), 
 	KC_NOT_FOUND_FOR_COURSE("no knowledge component found for the given course"), 
 	KC_TASK_MAP_COPIED("knowledge component - task mapping copied"); 
-
