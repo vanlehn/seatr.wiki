@@ -33,7 +33,7 @@
 
 **[Copy KC Mapping between analyzers](#copy-kc-mapping-between-analyzers)**
 
-
+**[Error Messages](#error-messages)**
 
 ## Student 
 
@@ -409,7 +409,7 @@
       "status": "success"
     }
 
-###Error messages
+##Error messages
         STUDENT_NOT_FOUND("student not found"),
 	STUDENT_CREATED("student created"),
 	STUDENT_ANALYZER_DELETED("student analyzer record deleted"),
