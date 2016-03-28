@@ -2,6 +2,10 @@
 ####Note: All APIs receive application/json in the body and also return application/json
 
 # APIs
+**[Authenication](#authentication)**
+- [SuperAdmin UserCreate](#superadmin-usercreate)
+- [Basic Auth](#basic-auth)
+
 **[Student](#student)**
 - [Student Create](#student-create)
 - [Student Update](#student-update)
@@ -36,6 +40,32 @@
 **[Response Codes](#response-codes)**
 
 **[Error Messages](#error-messages)**
+
+## Authentication
+
+### SuperAdmin UserCreate
+####Request format and body - POST: 
+     {URL}/seatr/rest/superadmin/users
+     {
+         "username": <string>,
+         "password": <string>
+     }
+     Use Basic Auth - add header fields with superadmin's username password
+####Request Sample
+    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/students
+    {
+        "username": "chemistry",
+        "password": "chemistry001"
+    }
+####Output sample
+    {
+      "message": "user created",
+      "status": "success"
+    }
+
+###Basic Auth
+    Rule: User can access only those courses that were created by the user.
+    The username and password should be set as Basic Auth Authorization header for every request. If not an authorization error will be thrown
 
 ## Student 
 
