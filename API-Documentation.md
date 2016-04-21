@@ -32,6 +32,7 @@
 **[Initialization for recommended tasks](#initialization-for-recommended-tasks-2)**
 
 **[Get Recommended Tasks-1](#get-recommended-tasks-1)**
+**[Get Recommended Tasks-2](#get-recommended-tasks-2)**
 **[Get Recommended Tasks-3](#get-recommended-tasks-3)**
 
 **[Submit KC](#submit-kc)**
@@ -385,6 +386,19 @@
 
 
 ##Get Recommended Tasks 1
+
+####Request format - GET: 
+    {URL}/seatr/rest/analyzer/1/gettasks?external_student_id=<String>&external_course_id=<String>&number_of_tasks=<Integer>
+
+####Request Sample
+    http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/gettasks?external_student_id=20&external_course_id=36&number_of_tasks=10
+
+####Output Sample
+    [
+     "45"
+    ]
+
+##Get Recommended Tasks 2
 
 ####Request format - GET: 
     {URL}/seatr/rest/analyzer/1/gettasks?external_student_id=<String>&external_course_id=<String>&number_of_tasks=<Integer>
