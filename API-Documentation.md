@@ -29,7 +29,7 @@
 
 **[Submit Task Response](#submit-task-response)**
 
-**[Initialization for recommended tasks](#initialization-recommend-2)
+**[Initialization for recommended tasks](#initialization-recommend-2)**
 
 **[Get Recommended Tasks-1](#get-recommended-tasks-1)**
 **[Get Recommended Tasks-3](#get-recommended-tasks-3)**
@@ -363,6 +363,26 @@
       "message":"student_task created",
       "status":"success"
     }
+
+## Initialization for Recommended Tasks-2
+### Initialization for Student-Knowledge Component
+####Request format - GET:
+    {URL}/seatr/rest/analyzer/2/studenttasks/initstukc/
+####Request Sample
+    localhost:8080/seatr/rest/analyzer/2/studenttasks/initstukc/
+
+### Initialization for Task Utility
+####Request format - GET:
+    {URL}/seatr/rest/analyzer/2/studenttasks/initutility/
+####Request Sample
+    localhost:8080/seatr/rest/analyzer/2/studenttasks/initutility/
+
+### Initialization for Recommended Tasks
+####Request format - GET:
+    {URL}/seatr/rest/analyzer/2/studenttasks/inittasks?number_of_tasks=<Integer>/
+####Request Sample
+    localhost:8080/seatr/rest/analyzer/2/studenttasks/inittasks?number_of_tasks=3/
+
 
 ##Get Recommended Tasks 1
 
