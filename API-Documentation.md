@@ -29,6 +29,8 @@
 
 **[Submit Task Response](#submit-task-response)**
 
+**[Initialization for recommended tasks](#initialization-recommend-2)
+
 **[Get Recommended Tasks-1](#get-recommended-tasks-1)**
 **[Get Recommended Tasks-3](#get-recommended-tasks-3)**
 
