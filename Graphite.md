@@ -1,4 +1,3 @@
-#GRAPHITE
 ##Important Notes
 
 Graphite is a highly scalable real-time graphing system. It runs on port 8085.
