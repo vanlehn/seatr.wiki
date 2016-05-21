@@ -1,5 +1,7 @@
-#Important Notes
+#GRAPHITE
+##Important Notes
 
+Graphite is a highly scalable real-time graphing system. It runs on port 8085.
 Goto /opt/graphite/.  
 Use the following command to start the Graphite Server:
 'PYTHONPATH=/opt/graphite/storage/whisper ./bin/run-graphite-devel-server.py --port=8085 --libs=/opt/graphite/webapp /opt/graphite 1>/opt/graphite/storage/log/webapp/process.log 2>&1 &'
