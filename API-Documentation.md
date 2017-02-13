@@ -49,6 +49,10 @@
 
 ### SuperAdmin UserCreate
 ####Request format and body - POST: 
+Before doing this, a superadmin user has to be created manually by first generating the encrypted password using the Java console program found in seatr/src/main/java/com/asu/seatr/auth/AuthenticationService.java and insert using the following sql statement in seatr database on the server -  
+insert into user(id, password, username) values(0, "<encrypted password>","superadmin");
+Once this is done, use the username and unencrypted password to generate the Basic auth headers.
+
      {URL}/seatr/rest/superadmin/users
      {
          "username": <string>,
