@@ -1,18 +1,21 @@
-###analyzer
+### analyzer
+
 | Column | Description |
 | -------| ----------- |
 | id     |             |
 | name   |             |
 | description   |      |
 
-###course
+### course
+
 | Column      | Description |
 | --------    | ---- |
 | id          |      |
 | external_id |      |
 | description |      |
 
-###course_analyzer_map
+### course_analyzer_map
+
 | Column      | Description |
 | --------    | ---- |
 | id          |      |
@@ -20,7 +23,7 @@
 | analyzer_id |      |
 | active      |      |
 
-###c_a1
+### c_a1
 Analyzer A1: This table is going to store the properties of the course for Analyzer A1. 
 Naming convention: c_a\<analyzer_id\>
 
@@ -36,14 +39,17 @@ Naming convention: c_a\<analyzer_id\>
 
 And similarly for the other analyzers - c_a2, c_a3 .... The prop_* rows are static properties whose values are set when the course is defined, and do not change while the course is running.  Examples would be the level of mastery required to move on to the next unit (e.g., 80% correct), the number of quiz attempts allowed, etc.  The state_* rows are dynamic properties whose values change as the course is running, but the value of the property does not depend on the student.   Examples are the unit of the course that the instructor is currently teaching, whether tasks on exam 3 can be done as review, etc. However, only the analyzer knows which rows are static and which are dynamic.  Seatr doesn't care about this distinction. 
 
-###student
+### student
+
 | Column   | Description |
 | -------- | ---- |
 | id       |      |
 | external_id |   |
 | course_id|      |
+
 The user's id is unique only within a course.  That is, id=5 can be used in two different course and would denote two possibly different people. 
-###s_a1
+
+### s_a1
 Analyzer A1: This table is going to store the properties of Users for Analyzer A1.  
 Naming convention: s_a\<analyzer_id\>
 
@@ -60,7 +66,7 @@ Naming convention: s_a\<analyzer_id\>
 
 And similarly for the other analyzers - s_a2, s_a3 .... The prop_* rows are static properties whose values are set when the student is defined, and do not change while the course is running.  Examples would be their score on a placement exam or their year (freshman, sophomore..).  The state_* rows are dynamic properties whose values change as the course is running.   Examples are the total duration on the system, number of sessions, number of tasks done, etc.  However, only the analyzer knows which rows are static and which are dynamic.  Seatr doesn't care about this distinction. 
 
-###task
+### task
 Each task is going to be recorded on this table, from course_id we can find the analyzer, we join with that particular (t_analyzer) table to find the properties for that task.
 
 | Column      | Description |
@@ -70,7 +76,7 @@ Each task is going to be recorded on this table, from course_id we can find the 
 | course_id|      |
 Task ids are unique only within a course.  Thus, id=5 in one course denotes a different task than id=5 in a different course. 
  
-###t_a1
+### t_a1
 Analyzer A1's task properties table. Naming convention - t_a\<analyzer_id\>
 
 | Column      | Description |
@@ -116,6 +122,7 @@ Each knowledge component (KC) is going to be recorded on this table, from the co
 | --------    | ---- |
 | id          |      |
 | course_id|      |
+
 KC ids are unique only within a course.  Thus, id=5 in one course denotes a different KC than id=5 in a different course. 
 
 ###tk_a1
