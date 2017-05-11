@@ -90,7 +90,7 @@ Analyzer A1's task properties table. Naming convention - t_a\<analyzer_id\>
 
 And similarly for other analyzers - t_a1, t_a2 ... These properties represent information about tasks which does not depend on the student.  Some properties might be static, such as: which unit of the course the task belongs to, the difficulty level of the task, whether the task is multiple-choice or open response, etc.  Other properties might be dynamic, such as:  whether the instructor has blocked access to this task because it is on a future exam.  Only the analyzer cares which properties are static and which are dynamic.
 
-###student_task
+### student_task
 In order to access the state of a task per student, we need this index:
 
 | Column      | Description |
@@ -101,7 +101,7 @@ In order to access the state of a task per student, we need this index:
 
 There is no need to add course_id here since we can uniquely identify the student/course using the internal student_id
 
-###st_a1
+### st_a1
 Analyzer A1's student-task state table. Naming convention - st_a\<analyzer_id\>
 
 | Column      | Description |
@@ -115,7 +115,7 @@ Analyzer A1's student-task state table. Naming convention - st_a\<analyzer_id\>
 And similarly for other analyzers - st_a1, st_a2 ...  These properties represent of the state of the task for this student.  It is hard to think of static examples, but examples of dynamic properties are: whether or not the student has done this task, how long the student spent the last time this task was done, the recommendation priority of this task, whether this task is in the unit of the course that the student is currently working on.  
 
 
-###KC
+### KC
 Each knowledge component (KC) is going to be recorded on this table, from the course_id we can find the analyzer.
 
 | Column      | Description |
@@ -125,7 +125,7 @@ Each knowledge component (KC) is going to be recorded on this table, from the co
 
 KC ids are unique only within a course.  Thus, id=5 in one course denotes a different KC than id=5 in a different course. 
 
-###tk_a1
+### tk_a1
 Analyzer A1's task_KC properties table. Naming convention - tk_a\<analyzer_id\>
 
 | Column      | Description |
@@ -138,7 +138,7 @@ Analyzer A1's task_KC properties table. Naming convention - tk_a\<analyzer_id\>
 
 And similarly for other analyzers - tk_a1, tk_a2 ... These properties represent information about the relationship between a KC and a task.  This table is usually used simply to indicate whether a task involves a KC.  If so, there is a row in the table.  If not, then there is no row in the table.  Thus, no properties are needed, and that table only has two columns, task_id and kc_id.  Such a table is called a Q-matrix in the literature.  However, we can allow analyzers to include static and dynamic properties in the table.
 
-###k_a1
+### k_a1
 Analyzer A1's task properties table. Naming convention - k_a\<analyzer_id\>
 
 | Column      | Description |
@@ -150,7 +150,7 @@ Analyzer A1's task properties table. Naming convention - k_a\<analyzer_id\>
 
 And similarly for other analyzers - t_a1, t_a2 ... These properties represent information about KC which does not depend on the student nor on the task.  Some properties might be static, such as: which unit of the course the KC belongs to, the difficulty level of the KC, the learning transition rate parameter of the KC, the threshold for mastery of this KC, etc.  Other properties might be dynamic, such as:  whether the instructor has blocked access to this KC because it has not yet been explained in lecture.  Only the analyzer cares which properties are static and which are dynamic.
 
-###student_kc
+### student_kc
 In order to access the state of a kc per student, we need this index:
 
 | Column      | Description |
@@ -159,7 +159,7 @@ In order to access the state of a kc per student, we need this index:
 | student_id|      |
 | kc_id |        |
 
-###sk_a1
+### sk_a1
 Analyzer A1's student-kc state table. Naming convention - sk_a\<analyzer_id\>
 
 | Column      | Description |
@@ -171,7 +171,7 @@ Analyzer A1's student-kc state table. Naming convention - sk_a\<analyzer_id\>
 
 And similarly for other analyzers - sk_a1, sk_a2 ...  These properties represent of the state of the KC for this student.  It is hard to think of static examples, but examples of dynamic properties are: the student's competence on this KC, how many tasks the student has done that include this KC,  how many tasks the student has done CORRECTLY that include this KC, etc.  As usual, only the analyzer cares about which rows are static and which are dynamic.
 
-###events_courseA
+### events_courseA
 Record all the instructional events of all the students in one course
 
 | timestamp | event_content|
