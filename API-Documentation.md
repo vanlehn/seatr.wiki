@@ -1,5 +1,5 @@
 
-####Note: All APIs receive application/json in the body and also return application/json
+#### Note: All APIs receive application/json in the body and also return application/json
 
 # APIs
 **[Authenication](#authentication)**
@@ -48,37 +48,40 @@
 ## Authentication
 
 ### SuperAdmin UserCreate
-####Request format and body - POST: 
+#### Request format and body - POST: 
 Before doing this, a superadmin user has to be created manually by first generating the encrypted password using the Java console program found in seatr/src/main/java/com/asu/seatr/auth/AuthenticationService.java and insert using the following sql statement in seatr database on the server -  
 insert into user(id, password, username) values(0, "\<encrypted password\>","superadmin");
 Once this is done, use the username and unencrypted password to generate the Basic auth headers.
 
      {URL}/seatr/rest/superadmin/users
+
      {
          "username": <string>,
          "password": <string>
      }
      Use Basic Auth - add header fields with superadmin's username password
-####Request Sample
+
+#### Request Sample
     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/students
+
     {
         "username": "chemistry",
         "password": "chemistry001"
     }
-####Output sample
+#### Output sample
     {
       "message": "user created",
       "status": "success"
     }
 
-###Basic Auth
+### Basic Auth
     Rule: User can access only those courses that were created by the user.
     The username and password should be set as Basic Auth Authorization header for every request. If not an authorization error will be thrown
 
 ## Student 
 
 ### Student Create
-####Request format and body - POST: 
+#### Request format and body - POST: 
      {URL}/seatr/rest/analyzer/<Integer>/students
      {
        "external_student_id": <string>, 
@@ -86,7 +89,7 @@ Once this is done, use the username and unencrypted password to generate the Bas
        "s_placement_score": <double>,
        "s_year":<string>
     }
-####Request Sample
+#### Request Sample
     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/students
     {
        "external_student_id": 21, 
@@ -94,14 +97,14 @@ Once this is done, use the username and unencrypted password to generate the Bas
        "s_placement_score": 20.3421,
        "s_year":"sophomore"
     }
-####Output sample
+#### Output sample
     {
       "message": "student created",
       "status": "success"
     }
 
 ### Student Update
-####Request format and body - PUT: 
+#### Request format and body - PUT: 
      {URL}/seatr/rest/analyzer/<Integer>/students
      {
        "external_student_id": <string>, 
@@ -109,7 +112,7 @@ Once this is done, use the username and unencrypted password to generate the Bas
        "s_placement_score": <double>,
        "s_year":<string>
     }
-####Request Sample
+#### Request Sample
     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/students
     {
        "external_student_id": 21, 
@@ -118,20 +121,20 @@ Once this is done, use the username and unencrypted password to generate the Bas
        "s_year":"sophomore"
     }
 
-####Output sample
+#### Output sample
     {
       "message": "student updated",
       "status": "success"
     }
 
 ### Student Get
-####Request format - GET: 
+#### Request format - GET: 
     {URL}/seatr/rest/analyzer/<Integer>/students?external_student_id=<string>&external_course_id=<string>
 
-####Request Sample
+#### Request Sample
      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/students?external_student_id=21&external_course_id=35
 
-####Output sample
+#### Output sample
       {
         "external_course_id": "36",
         "external_student_id": "20",
@@ -140,30 +143,30 @@ Once this is done, use the username and unencrypted password to generate the Bas
       }
 
 ### Student Delete
-####Request format - DELETE: 
+#### Request format - DELETE: 
     {URL}/seatr/rest/analyzer/<Integer>/students?external_student_id=<string>&external_course_id=<string>
 
-####Request Sample
+#### Request Sample
      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/students?external_student_id=21&external_course_id=35
 
-####Output sample
+#### Output sample
       {
         "message": "student analyzer record deleted",
         "status": "success"
       }
-####Possible Response Codes
+#### Possible Response Codes
 * Success - 200 OK
 * Error - 404 Not Found
 * Invalid Request - 400 Bad Request
 
 ### Student Delete All Analyzers
-####Request format - DELETE: 
+#### Request format - DELETE: 
     {URL}/seatr/rest/students?external_student_id=<string>&external_course_id=<string>
 
-####Request Sample
+#### Request Sample
      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/students?external_student_id=21&external_course_id=35
 
-####Output sample
+#### Output sample
       {
         "message": "student deleted",
         "status": "success"
@@ -172,7 +175,7 @@ Once this is done, use the username and unencrypted password to generate the Bas
 ## Course 
 
 ### Course Create
-####Request format and body - POST: 
+#### Request format and body - POST: 
     {URL}/seatr/rest/analyzer/<Integer>/courses/
     {
       "external_course_id": <string>,
@@ -180,7 +183,7 @@ Once this is done, use the username and unencrypted password to generate the Bas
       "threshold": <double>,
       "teaching_unit": <string>
     }
-####Request Sample
+#### Request Sample
     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/courses/
     {
       "external_course_id": 36,
@@ -188,14 +191,14 @@ Once this is done, use the username and unencrypted password to generate the Bas
       "threshold": 43.0,
       "teaching_unit": "kinetics"
     }
-####Output sample
+#### Output sample
     {
       "message": "course created",
       "status": "success"
     }
 
 ### Course Update
-####Request format and body - PUT: 
+#### Request format and body - PUT: 
     {URL}/seatr/rest/analyzer/<Integer>/courses/
     {
       "external_course_id": <string>,
@@ -203,7 +206,7 @@ Once this is done, use the username and unencrypted password to generate the Bas
       "threshold": <double>,
       "teaching_unit": <string>
     }
-####Request Sample
+#### Request Sample
     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/courses/
     {
       "external_course_id": 36,
@@ -211,19 +214,19 @@ Once this is done, use the username and unencrypted password to generate the Bas
       "threshold": 43.0,
       "teaching_unit": "kinetics"
     }
-####Output sample
+#### Output sample
     {
       "message": "course updated",
       "status": "success"
     }
 ### Course Get
-####Request format - GET: 
+#### Request format - GET: 
     {URL}/seatr/rest/analyzer/<Integer>/courses/?external_course_id=<String>
 
-####Request Sample
+#### Request Sample
       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/courses/?external_course_id=36
 
-####Output sample
+#### Output sample
     {
       "description": "Physics 101",
       "external_course_id": "36",
@@ -232,13 +235,13 @@ Once this is done, use the username and unencrypted password to generate the Bas
     }
 
 ### Course Delete
-####Request format - DELETE: 
+#### Request format - DELETE: 
     {URL}/seatr/rest/analyzer/<Integer>/courses/?external_course_id=<String>
 
-####Request Sample
+#### Request Sample
       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/courses/?external_course_id=36
 
-####Output sample
+#### Output sample
       {
         "message": "course analyzer record deleted",
         "status": "success"
@@ -246,13 +249,13 @@ Once this is done, use the username and unencrypted password to generate the Bas
 
 
 ### Course Delete All Analyzers
-####Request format - DELETE: 
+#### Request format - DELETE: 
     {URL}/seatr/rest/courses/?external_course_id=<string>
 
-####Request Sample
+#### Request Sample
       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/courses/?external_course_id=36
 
-####Output sample
+#### Output sample
       {
         "message": "course deleted",
         "status": "success"
@@ -261,55 +264,55 @@ Once this is done, use the username and unencrypted password to generate the Bas
 ## Task 
 
 ### Task Create
-####Request format and body - POST: 
+#### Request format and body - POST: 
     {URL}/seatr/rest/analyzer/<Integer>/tasks
     {
       "external_course_id": <string>,
       "external_task_id": <string>,
       "s_difficulty_level": <double>
     }
-####Request Sample
+#### Request Sample
      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/tasks
     {
       "external_course_id": 35,
       "external_task_id": "45",
       "s_difficulty_level": 10
     }
-####Output Sample
+#### Output Sample
     {
       "message": "task created",
       "status": "success"
     }
 
 ### Task Update
-####Request format and body - PUT: 
+#### Request format and body - PUT: 
     {URL}/seatr/rest/analyzer/<Integer>/tasks
     {
       "external_course_id": <string>,
       "external_task_id": <string>,
       "s_difficulty_level": <double>
     }
-####Request Sample
+#### Request Sample
      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/tasks
     {
       "external_course_id": 35,
       "external_task_id": "45",
       "s_difficulty_level": 112
     }
-####Output Sample
+#### Output Sample
     {
       "message": "task updated",
       "status": "success"
     }
 
 ### Task Get
-####Request format - GET: 
+#### Request format - GET: 
     {URL}/seatr/rest/analyzer/<Integer>/tasks?external_task_id=<String>&external_course_id=<String>
 
-####Request Sample
+#### Request Sample
        http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/tasks?external_task_id=45&external_course_id=36
 
-####Output Sample
+#### Output Sample
     {
       "external_course_id": "36",
       "external_task_id": "45",
@@ -317,26 +320,26 @@ Once this is done, use the username and unencrypted password to generate the Bas
     }
 
 ### Task Delete
-####Request format - DELETE: 
+#### Request format - DELETE: 
     {URL}/seatr/rest/analyzer/<Integer>/tasks?external_course_id=<String>&external_task_id=<String>
 
-####Request Sample
+#### Request Sample
         http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/tasks?external_course_id=36&external_task_id=45
 
-####Output Sample
+#### Output Sample
     {
       "message": "task analyzer record deleted",
       "status": "success"
     }
 
 ### Task Delete All Analyzers
-####Request format - DELETE: 
+#### Request format - DELETE: 
     {URL}/seatr/rest/tasks?external_task_id=<String>&external_course_id=<String>
 
-####Request Sample
+#### Request Sample
        http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/tasks?external_task_id=45&external_course_id=35
 
-####Output Sample
+#### Output Sample
     {
       "message": "task deleted",
       "status": "success"
@@ -345,7 +348,7 @@ Once this is done, use the username and unencrypted password to generate the Bas
 ## Submit Task Response
 
 ### Student Task Create
-####Request format and body - POST: 
+#### Request format and body - POST: 
     {URL}/seatr/rest/analyzer/1/studenttasks
     {
       "external_student_id": <String>, 
@@ -354,7 +357,7 @@ Once this is done, use the username and unencrypted password to generate the Bas
       "d_status": <String>,
       "d_time_lastattempt": <Integer>
     }
-####Request Sample
+#### Request Sample
      http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/studenttasks
     {
       "external_student_id": 20, 
@@ -363,94 +366,94 @@ Once this is done, use the username and unencrypted password to generate the Bas
       "d_status": "done",
       "d_time_lastattempt": 1455410167
     }
-####Output Sample
+#### Output Sample
     {
       "message":"student_task created",
       "status":"success"
     }
 
-##Initialization for Recommended Tasks 2
+## Initialization for Recommended Tasks 2
 ### Initialization for Student-Knowledge Component
-####Request format - GET:
+#### Request format - GET:
     {URL}/seatr/rest/analyzer/2/studenttasks/initstukc/
-####Request Sample
+#### Request Sample
     localhost:8080/seatr/rest/analyzer/2/studenttasks/initstukc/
 
 ### Initialization for Task Utility
-####Request format - GET:
+#### Request format - GET:
     {URL}/seatr/rest/analyzer/2/studenttasks/initutility/
-####Request Sample
+#### Request Sample
     localhost:8080/seatr/rest/analyzer/2/studenttasks/initutility/
 
 ### Initialization for Recommended Tasks
-####Request format - GET:
+#### Request format - GET:
     {URL}/seatr/rest/analyzer/2/studenttasks/inittasks?number_of_tasks=<Integer>/
-####Request Sample
+#### Request Sample
     localhost:8080/seatr/rest/analyzer/2/studenttasks/inittasks?number_of_tasks=3/
 
 
-##Get Recommended Tasks 1
+## Get Recommended Tasks 1
 
-####Request format - GET: 
+#### Request format - GET: 
     {URL}/seatr/rest/analyzer/1/gettasks?external_student_id=<String>&external_course_id=<String>&number_of_tasks=<Integer>
 
-####Request Sample
+#### Request Sample
     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/gettasks?external_student_id=20&external_course_id=36&number_of_tasks=10
 
-####Output Sample
+#### Output Sample
     [
      "45"
     ]
 
-##Get Recommended Tasks 2
+## Get Recommended Tasks 2
 
-####Request format - GET: 
+#### Request format - GET: 
     {URL}/seatr/rest/analyzer/1/gettasks?external_student_id=<String>&external_course_id=<String>&number_of_tasks=<Integer>
 
-####Request Sample
+#### Request Sample
     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/gettasks?external_student_id=20&external_course_id=36&number_of_tasks=10
 
-####Output Sample
+#### Output Sample
     [
      "45"
     ]
 
-##Get Recommended Tasks 3
+## Get Recommended Tasks 3
 
-####Request format - GET: 
+#### Request format - GET: 
     {URL}/seatr/rest/analyzer/3/gettasks?external_student_id=<String>&external_course_id=<String>&number_of_tasks=<Integer>
 
-####Request Sample
+#### Request Sample
     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/gettasks?external_student_id=20&external_course_id=36&number_of_tasks=10
 
-####Output Sample
+#### Output Sample
     [
      "45"
     ]
 
 ## Submit KC
-####Request format and body - POST: 
+#### Request format and body - POST: 
     {URL}/seatr/rest/analyzer/1/kc/createkc/
     {
       "external_course_id": 35,
       "external_kc_id": "210",
       "s_unit": 10
     }
-####Request Sample
+#### Request Sample
       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/kc/createkc/
     {
       "external_course_id": 35,
       "external_kc_id": "210",
       "s_unit": 10
     }
-####Output Sample
+#### Output Sample
     {
       "message": "kc created",
       "status": "success"
     }
 
 ## Submit KC-Task
-####Request format and body - POST: 
+#### Request format and body - POST: 
     {URL}/seatr/rest/analyzer/1/kc/mapkctask
     {
       "replace" : <Boolean>,
@@ -463,7 +466,7 @@ Once this is done, use the username and unencrypted password to generate the Bas
         }
       ]
     }
-####Request Sample
+#### Request Sample
       http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/analyzer/1/kc/mapkctask
     {
       "replace" : "true",
@@ -483,14 +486,14 @@ Once this is done, use the username and unencrypted password to generate the Bas
 
         ]
       }
-####Output Sample
+#### Output Sample
     {
       "message": "KC task map created",
       "status": "success"
     }
 
 ### Copy KC Mapping between analyzers
-####Request format - POST: 
+#### Request format - POST: 
     {URL}/seatr/rest/copykcmap
     {
         "replace": <Boolean>,
@@ -499,7 +502,7 @@ Once this is done, use the username and unencrypted password to generate the Bas
         "to_analyzer_id": <Integer>
     }
 
-####Request Sample
+#### Request Sample
     http://ec2-52-35-118-9.us-west-2.compute.amazonaws.com:8080/seatr/rest/copykcmap
     {
         "replace": false,
@@ -508,34 +511,34 @@ Once this is done, use the username and unencrypted password to generate the Bas
         "to_analyzer_id": 2
     }
 
-####Output Sample
+#### Output Sample
     {
       "message": "knowledge component - task mapping copied",
       "status": "success"
     }
 
-##Response Codes
-###POST
+## Response Codes
+### POST
        * Success - 201 Created 
        * Error - 200 OK
        * Invalid Request - 400 Bad Request
-###PUT
+### PUT
        * Success - 200 OK 
        * Error - 404 Not Found
        * Invalid Request - 400 Bad Request
 
-###GET
+### GET
        * Success - 200 OK 
        * Error - 404 Not Found
        * Invalid Request - 400 Bad Request
 
-###DELETE
+### DELETE
        * Success - 200 OK 
        * Error - 404 Not Found
        * Invalid Request - 400 Bad Request
 
 
-##Error messages
+## Error messages
         STUDENT_NOT_FOUND("student not found"),
 	STUDENT_CREATED("student created"),
 	STUDENT_ANALYZER_DELETED("student analyzer record deleted"),
