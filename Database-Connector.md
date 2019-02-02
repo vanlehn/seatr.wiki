@@ -3,7 +3,7 @@ I had inherited a prebuilt database hence, couldn't use the Django ORM (ie. Djan
 * MySQLdb 
 * MySQL-python-- not using cause no Python3 support as of Feb, 2019 [official-link](https://pypi.org/project/MySQL-python/)
 * MySQL-Connector-Python [official-link](https://pynative.com/python-mysql-database-connection/)
-* mysqlclient-- A fork of MySQLdb1 and supposedly the fastest
+* mysqlclient-- A fork of MySQLdb1 and supposedly the fastest [official-link](https://github.com/PyMySQL/mysqlclient-python)
 
 Between PyMySQL and MySQLdb, this [link](https://stackoverflow.com/questions/7224807/what-is-pymysql-and-how-does-it-differ-from-mysqldb-can-it-affect-django-deploy) was the deciding factor.
 
