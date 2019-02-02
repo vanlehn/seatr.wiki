@@ -13,6 +13,7 @@ So, I picked mysqlclient.
 
 If you are a MAC user as of Feb, 2019 you will face issues like _mysql_config not found_ if you follow the [official link](https://github.com/PyMySQL/mysqlclient-python)
 To resolve this, read _Trevor James's answer_ [here](https://stackoverflow.com/questions/25459386/mac-os-x-environmenterror-mysql-config-not-found)
+**brew info mysql ** can be used to check mysql version
 
 
 [A good survey](https://wiki.openstack.org/wiki/PyMySQL_evaluation) of all the connectors available
