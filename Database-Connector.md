@@ -24,7 +24,9 @@ _brew info mysql_ can be used to check mysql version
 ### _Error while installing mysqlclient_
 Python 3.7, mysqlclient 1.4.1, macOS Mojave 10.14.3
 
-I got the error message-- _Reason: image not found_, after reading several solutions online (of which none helped) like 
+I got the error message-- _Reason: image not found_, when I tried installing mysqlclient.
+
+After reading several solutions online (of which none helped) like 
 * unlinking mysqlclient, 
 * creating several symlinks like 
 _sudo ln -s /usr/local/mysql/lib/libmysqlclient.18.dylib /usr/lib/libmysqlclient.18.dylib _
