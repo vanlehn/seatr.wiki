@@ -20,3 +20,22 @@ _brew info mysql_ can be used to check mysql version
 
 
 [A good survey](https://wiki.openstack.org/wiki/PyMySQL_evaluation) of all the connectors available
+
+### _Error while installing mysqlclient_
+Python 3.7, mysqlclient 1.4.1, macOS Mojave 10.14.3
+
+I got the error message-- _Reason: image not found_, after reading several solutions online (of which none helped) like 
+* unlinking mysqlclient, 
+* creating several symlinks like 
+_sudo ln -s /usr/local/mysql/lib/libmysqlclient.18.dylib /usr/lib/libmysqlclient.18.dylib _
+* several solutions [here](https://stackoverflow.com/questions/43612243/install-mysqlclient-for-django-python-on-mac-os-x-sierra/43616874)
+
+I was able to finally solve it by looking at the error messages and linking one by one several files that were not linked like:
+* _libcrypto.dylib -> libcrypto.1.0.0.dylib_
+* _libmysqlclient.dylib -> libmysqlclient.21.dylib_
+* _libmysqlharness.dylib -> libmysqlharness.1.dylib_
+* _libmysqlrouter.dylib -> libmysqlrouter.1.dylib_
+
+for me the original files are present in _/usr/local/mysql/lib_. I basically created symlinks of the above files to  /usr/lib/ for example:
+
+_ln -s /usr/local/mysql/lib/libcrypto.dylib /usr/lib/libcrypto.1.0.0.dylib_ 
