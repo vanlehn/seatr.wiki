@@ -29,7 +29,7 @@ I got the error message-- _Reason: image not found_, when I tried installing mys
 After reading several solutions online (of which none helped) like 
 * unlinking mysqlclient, 
 * creating several symlinks like 
-_sudo ln -s /usr/local/mysql/lib/libmysqlclient.18.dylib /usr/lib/libmysqlclient.18.dylib _
+_sudo ln -s /usr/local/mysql/lib/libmysqlclient.18.dylib /usr/lib/libmysqlclient.18.dylib_
 * several solutions [here](https://stackoverflow.com/questions/43612243/install-mysqlclient-for-django-python-on-mac-os-x-sierra/43616874)
 
 I was able to finally solve it by looking at the error messages and linking one by one several files that were not linked like:
